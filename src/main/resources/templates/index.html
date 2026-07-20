@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Employee Form</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Employee Form</h2>
+
+    <form th:action="@{/save}" th:object="${person}" method="post">
+
+        <label>First Name</label>
+
+        <input type="text"
+               th:field="*{firstName}"
+               required>
+
+        <label>Last Name</label>
+
+        <input type="text"
+               th:field="*{lastName}"
+               required>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <p class="success" th:text="${message}"></p>
+
+</div>
+
+</body>
+
+</html>
